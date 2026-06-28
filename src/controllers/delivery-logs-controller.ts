@@ -16,15 +16,15 @@ export class DeliveryLogsController {
             where: { id: delivery_id }
         })
 
-        if(!delivery) {
+        if (!delivery) {
             throw new AppError("delivery not found", 404)
         }
 
-        if(delivery.status === "delivered"){
+        if (delivery.status === "delivered") {
             throw new AppError("this order has already been delivered")
         }
 
-        if(delivery.status === "processing") {
+        if (delivery.status === "processing") {
             throw new AppError("change status to shipped")
         }
 
@@ -53,7 +53,11 @@ export class DeliveryLogsController {
             },
         })
 
-        if(request.user?.role  === "customer" && request.user.id !== delivery?.userId) {
+        if (!delivery) {
+            return response.status(404).json({ message: "delivery not found" })
+        }
+
+        if (request.user?.role === "customer" && request.user.id !== delivery?.userId) {
             throw new AppError("the user can only view their deliveries", 401)
         }
 
